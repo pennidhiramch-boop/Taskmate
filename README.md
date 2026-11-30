@@ -1,73 +1,63 @@
 # TaskMate
 
-A PostgreSQL-powered task management application designed to help users organize, manage, and track their daily tasks.
+**TaskMate** is a PostgreSQL-powered task management web application that allows users to organize, manage and track their daily tasks through a personalized account. It combines a simple frontend with a Node.js and Express backend, session-based authentication and persistent PostgreSQL storage.
 
-## Live Demo
-https://taskmate-l64em61du-pennidhi.vercel.app/
+🌐 **Live Application:** [TaskMate](https://taskmate-l64em61du-pennidhi.vercel.app/)
 
-## Technologies Used
-- HTML
-- CSS
-- JavaScript
-- Node.js
-- Express.js
-- PostgreSQL
-- Neon Database
-- Vercel
+---
+
+## Overview
+
+TaskMate was built to provide a simple and organized way to manage daily tasks while exploring the integration of PostgreSQL with a full-stack web application.
+
+Users can register, log in and manage their personal tasks, including adding descriptions, setting due dates, updating task details, marking tasks as completed and deleting tasks.
+
+The application stores user accounts, tasks and session data in PostgreSQL, ensuring that task data is associated with the appropriate user.
+
+## Problem Statement
+
+Managing daily activities without a centralized system can make it difficult to keep track of responsibilities, deadlines and task progress.
+
+TaskMate addresses this problem by providing a personal task management platform where users can organize their tasks, track completion status and manage their daily activities through a single application.
 
 ## Features
-- User registration and login
-- Secure password hashing
-- Individual user accounts
-- Add, view, update and delete tasks
-- Mark tasks as completed
-- Persistent PostgreSQL storage
 
-## Installation
+- **User Registration and Login:** Create an account and authenticate using email and password.
+- **Password Hashing:** Passwords are securely hashed using bcrypt.
+- **Personalized Accounts:** Each user accesses and manages their own tasks.
+- **Task Creation:** Add tasks with titles, descriptions and due dates.
+- **Task Updates:** Edit existing task details.
+- **Task Completion:** Mark tasks as pending or completed.
+- **Task Deletion:** Delete tasks that are no longer required.
+- **Task Filtering:** Organize tasks based on their status.
+- **Dark and Light Mode:** Switch between visual themes.
+- **Persistent Storage:** Store user accounts and tasks in PostgreSQL.
+- **Session Management:** Maintain authenticated sessions using PostgreSQL session storage.
 
-1. Clone the repository:
-   git clone https://github.com/pennidhiramch-boop/Taskmate.git
+## How TaskMate Works
 
-2. Install dependencies:
-   npm install
-
-3. Create a `.env` file and add:
-   DATABASE_URL=your_neon_database_url
-   SESSION_SECRET=your_secret_key
-
-4. Start the application:
-   npm start
-
-5. Open http://localhost:3000
-
-## Database
-TaskMate uses PostgreSQL through Neon to store user accounts, tasks and sessions.
-
+1. **Registration:** Users create an account by entering their name, email and password.
+2. **Authentication:** The backend validates user credentials and manages authenticated sessions.
+3. **Task Management:** Users create, update, complete and delete their tasks through the interface.
+4. **Database Operations:** The backend executes SQL queries to store and retrieve task information.
+5. **User-Specific Access:** Tasks are retrieved and modified based on the authenticated user's ID.
+6. **Persistence:** User accounts, tasks and session data are stored in PostgreSQL.
 
 ## Architecture
+
+TaskMate follows a client-server architecture in which the frontend communicates with the Express.js backend, which handles authentication, session management and task operations.
+
+The backend connects to PostgreSQL hosted on Neon to store and retrieve application data.
 
 ```mermaid
 flowchart TD
     A[User] --> B[TaskMate Frontend]
-    B --> C[Node.js and Express Server]
+    B --> C[Node.js and Express Backend]
     C --> D[Authentication and Session Management]
     C --> E[Task Management API]
     D --> F[(Neon PostgreSQL)]
     E --> F
-    G[Vercel] --> C
-```
-
-
-## Demo Videos
-
-### Application Demo
-[Watch TaskMate Application Demo]
-https://drive.google.com/file/d/17Obh7RkaZnNn6T6hb0t_bxzz7LBtLmTG/view?usp=sharing
-
-### PostgreSQL Database Demo
-[Watch PostgreSQL Database Demo]
-https://drive.google.com/file/d/1yfedf-vhs3CYfilP33HDlg72Fm11pBUR/view?usp=sharing
-
-
-## Author
-Pennidhi
+    D --> G[PostgreSQL Session Store]
+    G --> F
+    C --> H[Vercel Deployment
+]
