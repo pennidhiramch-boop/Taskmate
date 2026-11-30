@@ -61,3 +61,64 @@ flowchart TD
     G --> F
     C --> H[Vercel Deployment
 ]
+## PostgreSQL Database
+
+TaskMate uses PostgreSQL hosted on Neon for persistent data storage.
+
+The application initializes its database tables through the backend during startup using `CREATE TABLE IF NOT EXISTS` statements.
+
+### 1. Users Table
+
+The `users` table stores registered user account information.
+
+| Column | Data Type | Constraints | Description |
+|---|---|---|---|
+| `id` | SERIAL | PRIMARY KEY | Unique user identifier |
+| `name` | VARCHAR(100) | NOT NULL | User's name |
+| `email` | VARCHAR(255) | UNIQUE, NOT NULL | User's email address |
+| `password` | VARCHAR(255) | NOT NULL | Hashed password |
+| `created_at` | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | Account creation timestamp |
+
+### 2. Tasks Table
+
+The `tasks` table stores task information and associates each task with its respective user.
+
+| Column | Data Type | Constraints | Description |
+|---|---|---|---|
+| `id` | SERIAL | PRIMARY KEY | Unique task identifier |
+| `user_id` | INTEGER | FOREIGN KEY, NOT NULL | References the associated user |
+| `title` | VARCHAR(255) | NOT NULL | Task title |
+| `description` | TEXT | DEFAULT '' | Task description |
+| `status` | VARCHAR(20) | DEFAULT 'pending', CHECK | Task completion status |
+| `due_date` | DATE | Nullable | Task deadline |
+| `created_at` | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | Task creation timestamp |
+
+The `status` column is restricted to `pending` or `completed`.
+
+The `user_id` column references the `users` table and uses `ON DELETE CASCADE`, ensuring that tasks associated with a deleted user are automatically removed.
+
+### 3. Sessions Table
+
+TaskMate uses the `taskmate_sessions` table to store session information through `connect-pg-simple`.
+
+The session store uses PostgreSQL to persist session data and supports session management across application requests.
+
+### Database Relationships
+
+- A user can have multiple tasks.
+- Each task belongs to a specific user.
+- The `user_id` column in the `tasks` table references the `id` column in the `users` table.
+- The relationship is maintained through a foreign key.
+- Deleting a user automatically deletes their associated tasks through `ON DELETE CASCADE`.
+
+### Database Workflow
+
+```mermaid
+flowchart TD
+    A[User Action] --> B[Express Backend]
+    B --> C{Authenticated User?}
+    C -->|Yes| D[Execute SQL Query]
+    C -->|No| E[Reject or Redirect]
+    D --> F[(PostgreSQL)]
+    F --> G[Return Query Result]
+    G --> H[Update Application Interface]
