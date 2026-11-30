@@ -85,6 +85,7 @@ User accounts, tasks and session information are stored in PostgreSQL so that ap
 
 ## 🏗️ Architecture
 
+```text
                          ┌──────────────────────┐
                          │        USER          │
                          │   Task Management    │
@@ -122,6 +123,7 @@ User accounts, tasks and session information are stored in PostgreSQL so that ap
                  │                │                │
                  ▼                ▼                ▼
                users             tasks       taskmate_sessions
+```
 
 ## 🗄️ PostgreSQL Database
 
@@ -137,11 +139,11 @@ Stores registered user account information.
 
 Important fields include:
 
-- id
-- name
-- email
-- password
-- created_at
+- `id`
+- `name`
+- `email`
+- `password`
+- `created_at`
 
 ### 2. tasks
 
@@ -149,13 +151,13 @@ Stores the user's task information.
 
 Important fields include:
 
-- id
-- user_id
-- title
-- description
-- status
-- due_date
-- created_at
+- `id`
+- `user_id`
+- `title`
+- `description`
+- `status`
+- `due_date`
+- `created_at`
 
 ### 3. taskmate_sessions
 
@@ -163,18 +165,20 @@ Stores session information used by the application's authentication system.
 
 Important session data includes:
 
-- sid
-- sess
-- expire
+- `sid`
+- `sess`
+- `expire`
 
 ### Database Relationship
 
+```text
 users
     │
     ▼
    tasks
+```
 
-Each user can have multiple tasks, and each task belongs to a single user through the user_id foreign key.
+Each user can have multiple tasks, and each task belongs to a single user through the `user_id` foreign key.
 
 The session table stores authenticated session information separately through PostgreSQL session storage.
 
@@ -182,6 +186,7 @@ The session table stores authenticated session information separately through Po
 
 When a user starts using TaskMate:
 
+```text
 1. User registers or logs in
                 ↓
 2. Express.js validates the credentials
@@ -197,6 +202,7 @@ When a user starts using TaskMate:
 7. Task information is inserted or updated
                 ↓
 8. Tasks are retrieved based on the authenticated user ID
+```
 
 This allows the application to maintain persistent records instead of keeping task information only in browser state.
 
@@ -221,6 +227,7 @@ This allows the application to maintain persistent records instead of keeping ta
 
 ## 📂 Project Structure
 
+```text
 TaskMate/
 │
 ├── public/
@@ -238,40 +245,41 @@ TaskMate/
 ├── package.json
 ├── server.js
 └── vercel.json
+```
 
 ## 🔌 API Routes
 
 The application uses Express.js API routes to communicate with the database and authentication workflow.
 
-### /api/register
+### `/api/register`
 
 Registers a new user and stores their account information in PostgreSQL.
 
-### /api/login
+### `/api/login`
 
 Authenticates the user using their email address and password.
 
-### /api/me
+### `/api/me`
 
 Retrieves information about the currently authenticated user.
 
-### /api/logout
+### `/api/logout`
 
 Destroys the authenticated user's session.
 
-### /api/tasks
+### `GET /api/tasks`
 
 Retrieves tasks associated with the authenticated user.
 
-### /api/tasks
+### `POST /api/tasks`
 
 Stores a new task in PostgreSQL.
 
-### /api/tasks/:id
+### `PATCH /api/tasks/:id`
 
 Updates an existing task associated with the authenticated user.
 
-### /api/tasks/:id
+### `DELETE /api/tasks/:id`
 
 Deletes a task associated with the authenticated user.
 
@@ -288,24 +296,32 @@ Make sure you have installed:
 
 ### Clone the Repository
 
+```bash
 git clone https://github.com/pennidhiramch-boop/Taskmate.git
+```
 
 Move into the project directory:
 
+```bash
 cd Taskmate
+```
 
 Install dependencies:
 
+```bash
 npm install
+```
 
 ### Environment Variables
 
-Create a .env file.
+Create a `.env` file.
 
 Add:
 
+```env
 DATABASE_URL=your_postgresql_connection_string
 SESSION_SECRET=your_session_secret
+```
 
 Replace the values with your actual PostgreSQL connection string and a secure session secret.
 
@@ -315,11 +331,15 @@ Never commit database credentials or session secrets to GitHub.
 
 Start the application:
 
+```bash
 npm start
+```
 
 Open:
 
+```text
 http://localhost:3000
+```
 
 ## 🚀 Deployment
 
@@ -357,6 +377,7 @@ The demonstration will show the application creating, updating and deleting reco
 
 The demo will cover:
 
+```text
 User Registration / Login
         ↓
       users
@@ -370,6 +391,7 @@ taskmate_sessions
       tasks
         ↓
 Task Updates / Completion / Deletion
+```
 
 Screenshots or a video of the PostgreSQL tables will be included as part of the project demonstration.
 
@@ -445,6 +467,3 @@ https://github.com/pennidhiramch-boop
 ## ⭐ Project
 
 If you find this project interesting, feel free to explore the repository and try the live demo.
-```
-
-<text color="success" weight="medium">This version now follows the reference's actual README structure and flow, including both separate demo video sections and the Medium link placeholder.</text>
