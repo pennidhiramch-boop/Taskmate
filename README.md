@@ -1,175 +1,276 @@
 # TaskMate
 
-**TaskMate** is a PostgreSQL-powered task management web application that allows users to organize, manage and track their daily tasks through a personalized account. It combines a simple frontend with a Node.js and Express backend, session-based authentication and persistent PostgreSQL storage.
+> A PostgreSQL-powered task management web application for organizing, managing and tracking daily tasks.
 
-🌐 **Live Application:** [TaskMate](https://taskmate-l64em61du-pennidhi.vercel.app/)
+TaskMate is a full-stack task management application that allows users to create personalized accounts and manage their daily tasks through an organized dashboard.
+
+The application supports user authentication, task creation, editing, deletion, completion tracking, due dates and task filtering.
+
+The project uses PostgreSQL to persist user accounts, tasks and session data, ensuring that task information remains associated with the authenticated user.
 
 ---
 
-## Overview
+## 🚀 Live Demo
 
-TaskMate was built to provide a simple and organized way to manage daily tasks while exploring the integration of PostgreSQL with a full-stack web application.
+https://taskmate-l64em61du-pennidhi.vercel.app/
 
-Users can register, log in and manage their personal tasks, including adding descriptions, setting due dates, updating task details, marking tasks as completed and deleting tasks.
+---
 
-The application stores user accounts, tasks and session data in PostgreSQL, ensuring that task data is associated with the appropriate user.
-
-## Problem Statement
+## 📌 Problem
 
 Managing daily activities without a centralized system can make it difficult to keep track of responsibilities, deadlines and task progress.
 
-TaskMate addresses this problem by providing a personal task management platform where users can organize their tasks, track completion status and manage their daily activities through a single application.
+Keeping track of tasks manually can lead to missed deadlines, disorganized activities and difficulty identifying completed work.
 
-## Features
+TaskMate aims to simplify daily task management by providing a personalized platform where users can:
 
-- **User Registration and Login:** Create an account and authenticate using email and password.
-- **Password Hashing:** Passwords are securely hashed using bcrypt.
-- **Personalized Accounts:** Each user accesses and manages their own tasks.
-- **Task Creation:** Add tasks with titles, descriptions and due dates.
-- **Task Updates:** Edit existing task details.
-- **Task Completion:** Mark tasks as pending or completed.
-- **Task Deletion:** Delete tasks that are no longer required.
-- **Task Filtering:** Organize tasks based on their status.
-- **Dark and Light Mode:** Switch between visual themes.
-- **Persistent Storage:** Store user accounts and tasks in PostgreSQL.
-- **Session Management:** Maintain authenticated sessions using PostgreSQL session storage.
+- Create and organize tasks.
+- Add descriptions and due dates.
+- Update tasks when priorities or details change.
+- Track completed and pending tasks.
+- Manage their activities through a single dashboard.
 
-## How TaskMate Works
+---
 
-1. **Registration:** Users create an account by entering their name, email and password.
-2. **Authentication:** The backend validates user credentials and manages authenticated sessions.
-3. **Task Management:** Users create, update, complete and delete their tasks through the interface.
-4. **Database Operations:** The backend executes SQL queries to store and retrieve task information.
-5. **User-Specific Access:** Tasks are retrieved and modified based on the authenticated user's ID.
-6. **Persistence:** User accounts, tasks and session data are stored in PostgreSQL.
+## 💡 Solution
 
-## Architecture
+TaskMate combines:
 
-TaskMate follows a client-server architecture in which the frontend communicates with the Express.js backend, which handles authentication, session management and task operations.
+- HTML, CSS and JavaScript for the frontend.
+- Node.js and Express.js for backend functionality.
+- PostgreSQL for relational database storage.
+- Neon for hosted PostgreSQL database management.
+- bcrypt for password hashing.
+- Express sessions for user authentication.
+- PostgreSQL session storage for persistent session management.
+- Vercel for deployment.
 
-The backend connects to PostgreSQL hosted on Neon to store and retrieve application data.
+The application allows users to manage their tasks through a personalized dashboard while storing their information in a relational PostgreSQL database.
 
-```mermaid
-flowchart TD
-    A[User] --> B[TaskMate Frontend]
-    B --> C[Node.js and Express Backend]
-    C --> D[Authentication and Session Management]
-    C --> E[Task Management API]
-    D --> F[(Neon PostgreSQL)]
-    E --> F
-    D --> G[PostgreSQL Session Store]
-    G --> F
-    C --> H[Vercel Deployment]
+---
+
+## ✨ Features
+
+### User Authentication
+
+Users can register and log in using their email address and password.
+
+Passwords are hashed using bcrypt before being stored in the database.
+
+### Personalized Dashboard
+
+Each authenticated user accesses their own task dashboard.
+
+Tasks are associated with the logged-in user's ID to ensure that users can manage their own task data.
+
+### Task Management
+
+Users can:
+
+- Create new tasks.
+- Add task descriptions.
+- Set due dates.
+- Edit existing tasks.
+- Delete tasks.
+- Mark tasks as completed or pending.
+
+### Task Filtering
+
+Users can organize and view their tasks based on their completion status.
+
+### Dark and Light Mode
+
+The application supports dark and light themes to provide a customizable viewing experience.
+
+### Session Management
+
+Authenticated sessions are maintained using Express sessions and PostgreSQL session storage.
+
+### Persistent Database Storage
+
+User accounts, tasks and session data are stored in PostgreSQL, allowing application data to persist beyond individual browser sessions.
+
+---
+
+## 🏗️ Architecture
+
+TaskMate follows a client-server architecture in which the frontend communicates with the Node.js and Express.js backend.
+
+The backend handles authentication, session management, task operations and database communication.
+
+The application uses PostgreSQL hosted on Neon for persistent storage.
+
+```text
+                         ┌──────────────────────┐
+                         │        USER          │
+                         │   Task Management    │
+                         └──────────┬───────────┘
+                                    │
+                                    ▼
+                         ┌──────────────────────┐
+                         │   TaskMate Frontend  │
+                         │    HTML, CSS, JS     │
+                         └──────────┬───────────┘
+                                    │
+                                    ▼
+                         ┌──────────────────────┐
+                         │   Node.js & Express  │
+                         │      Backend         │
+                         └──────────┬───────────┘
+                                    │
+                    ┌───────────────┴───────────────┐
+                    │                               │
+                    ▼                               ▼
+          ┌──────────────────┐           ┌──────────────────┐
+          │ Authentication   │           │ Task Management  │
+          │ Session Handling│           │    API Routes    │
+          └────────┬─────────┘           └────────┬─────────┘
+                   │                              │
+                   └──────────────┬───────────────┘
+                                  │
+                                  ▼
+                       ┌──────────────────────┐
+                       │     PostgreSQL       │
+                       │       Neon           │
+                       └──────────┬───────────┘
+                                  │
+                    ┌─────────────┴─────────────┐
+                    │                           │
+                    ▼                           ▼
+                  users                       tasks
+
+                         session storage
+                               │
+                               ▼
+                         PostgreSQL
 ```
 
-## PostgreSQL Database
+---
 
-TaskMate uses PostgreSQL as its relational database and Neon as its cloud database provider.
+## 🗄️ PostgreSQL Database
 
-The database contains three main tables:
+PostgreSQL is used as the persistent relational database for the application.
 
-### 1. Users Table
+Neon provides the hosted PostgreSQL database used by the project.
 
-Stores registered user information.
+### Database Tables
 
-| Column | Data Type | Description |
-|---|---|---|
-| `id` | SERIAL | Primary key |
-| `name` | VARCHAR(100) | User's name |
-| `email` | VARCHAR(255) | Unique email address |
-| `password` | VARCHAR(255) | Hashed password |
-| `created_at` | TIMESTAMP | Account creation timestamp |
+#### 1. `users`
 
-### 2. Tasks Table
+Stores registered user account information.
+
+Important fields include:
+
+- `id`
+- `name`
+- `email`
+- `password`
+- `created_at`
+
+#### 2. `tasks`
 
 Stores task information associated with individual users.
 
-| Column | Data Type | Description |
-|---|---|---|
-| `id` | SERIAL | Primary key |
-| `user_id` | INTEGER | Foreign key referencing users |
-| `title` | VARCHAR(255) | Task title |
-| `description` | TEXT | Task description |
-| `status` | VARCHAR(20) | Pending or completed |
-| `due_date` | DATE | Task deadline |
-| `created_at` | TIMESTAMP | Task creation timestamp |
+Important fields include:
 
-### 3. Sessions Table
+- `id`
+- `user_id`
+- `title`
+- `description`
+- `status`
+- `due_date`
+- `created_at`
 
-The `taskmate_sessions` table is used by PostgreSQL session storage to maintain authenticated user sessions.
+#### 3. `taskmate_sessions`
 
-| Column | Description |
-|---|---|
-| `sid` | Session identifier |
-| `sess` | Session data |
-| `expire` | Session expiration timestamp |
+Stores authenticated session information using PostgreSQL session storage.
 
 The session table is managed through `connect-pg-simple`.
 
-## Database Relationships
+Important session data includes:
 
-- Each user can have multiple tasks.
-- Each task belongs to a single user.
-- The `user_id` column in the tasks table references the `id` column in the users table.
-- Deleting a user removes their associated tasks through the `ON DELETE CASCADE` constraint.
+- `sid`
+- `sess`
+- `expire`
 
-```mermaid
-erDiagram
-    USERS ||--o{ TASKS : owns
+### Database Relationship
 
-    USERS {
-        SERIAL id PK
-        VARCHAR name
-        VARCHAR email UK
-        VARCHAR password
-        TIMESTAMP created_at
-    }
+```text
+        users
+          │
+          │ 1
+          │
+          │
+          │ N
+          ▼
+        tasks
 
-    TASKS {
-        SERIAL id PK
-        INTEGER user_id FK
-        VARCHAR title
-        TEXT description
-        VARCHAR status
-        DATE due_date
-        TIMESTAMP created_at
-    }
+  taskmate_sessions
+          │
+          ▼
+     Session Storage
 ```
 
-## API Endpoints
+Each user can have multiple tasks.
 
-TaskMate uses REST API endpoints to handle authentication and task management.
+Each task belongs to a single user through the `user_id` foreign key.
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/register` | Register a new user |
-| POST | `/api/login` | Authenticate a user |
-| GET | `/api/me` | Retrieve the current user's information |
-| POST | `/api/logout` | Log out the user |
-| GET | `/api/tasks` | Retrieve the authenticated user's tasks |
-| POST | `/api/tasks` | Create a new task |
-| PATCH | `/api/tasks/:id` | Update a task |
-| DELETE | `/api/tasks/:id` | Delete a task |
+Deleting a user removes their associated tasks through the `ON DELETE CASCADE` constraint.
 
-## Technology Stack
+---
+
+## 🔄 How the PostgreSQL Workflow Works
+
+When a user interacts with TaskMate:
+
+```text
+1. User registers or logs in
+              ↓
+2. Backend validates user credentials
+              ↓
+3. Authenticated session is created
+              ↓
+4. Session data is stored in PostgreSQL
+              ↓
+5. User creates or manages tasks
+              ↓
+6. Backend executes PostgreSQL queries
+              ↓
+7. Tasks are stored or updated
+              ↓
+8. Tasks are retrieved based on user ID
+              ↓
+9. Dashboard displays the user's tasks
+```
+
+TaskMate uses PostgreSQL to maintain persistent records of user accounts, tasks and sessions.
+
+The database ensures that task operations are associated with the authenticated user instead of relying only on frontend state.
+
+---
+
+## 🛠️ Tech Stack
 
 | Technology | Purpose |
 |---|---|
-| HTML5 | Application structure |
-| CSS3 | Styling and responsive interface |
+| HTML5 | Frontend structure |
+| CSS3 | Application styling |
 | JavaScript | Frontend functionality |
 | Node.js | Backend runtime environment |
 | Express.js | Backend framework and API handling |
 | PostgreSQL | Relational database |
-| Neon | Cloud PostgreSQL hosting |
-| `pg` | PostgreSQL database connectivity |
-| `bcrypt` | Password hashing |
-| `express-session` | Session-based authentication |
-| `connect-pg-simple` | PostgreSQL session storage |
-| `dotenv` | Environment variable management |
+| Neon | Hosted PostgreSQL database |
+| pg | PostgreSQL connectivity |
+| bcrypt | Password hashing |
+| express-session | Session-based authentication |
+| connect-pg-simple | PostgreSQL session storage |
+| dotenv | Environment variable management |
 | Vercel | Application deployment |
+| GitHub | Source code and version control |
 
-## Project Structure
+---
+
+## 📂 Project Structure
 
 ```text
 TaskMate/
@@ -191,38 +292,84 @@ TaskMate/
 └── vercel.json
 ```
 
-## Installation and Setup
+---
 
-Follow these steps to run TaskMate locally.
+## 🔌 API Routes
+
+The application uses Express.js API routes to handle authentication, session management and task operations.
+
+### `/api/register`
+
+Registers a new user.
+
+Validates registration details, hashes the password using bcrypt and stores the user information in PostgreSQL.
+
+### `/api/login`
+
+Authenticates a user using their email address and password.
+
+Creates an authenticated session after successful login.
+
+### `/api/me`
+
+Retrieves information about the currently authenticated user.
+
+### `/api/logout`
+
+Logs out the authenticated user and destroys their session.
+
+### `/api/tasks`
+
+Retrieves tasks associated with the authenticated user.
+
+### `/api/tasks`
+
+Creates a new task for the authenticated user.
+
+### `/api/tasks/:id`
+
+Updates an existing task.
+
+### `/api/tasks/:id`
+
+Deletes a task associated with the authenticated user.
+
+---
+
+## 💻 Getting Started
 
 ### Prerequisites
 
+Make sure you have installed:
+
 - Node.js
 - npm
-- PostgreSQL database
+- PostgreSQL
 - Git
 
-### 1. Clone the Repository
+### Clone the Repository
 
 ```bash
 git clone https://github.com/pennidhiramch-boop/Taskmate.git
 ```
 
-### 2. Navigate to the Project Directory
+Move into the project directory:
 
 ```bash
 cd Taskmate
 ```
 
-### 3. Install Dependencies
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-### 4. Configure Environment Variables
+### Environment Variables
 
-Create a `.env` file in the root directory.
+Create a `.env` file in the project root directory.
+
+Add:
 
 ```env
 DATABASE_URL=your_postgresql_connection_string
@@ -231,77 +378,156 @@ SESSION_SECRET=your_session_secret
 
 Replace the values with your actual PostgreSQL connection string and a secure session secret.
 
-### 5. Start the Application
+> Never commit database credentials, session secrets or sensitive environment variables to GitHub.
+
+### Run Locally
+
+Start the application:
 
 ```bash
 npm start
 ```
 
-### 6. Access the Application
-
-Open the following URL in your browser:
+Open:
 
 ```text
 http://localhost:3000
 ```
 
-## Security
+---
 
-- Passwords are hashed using bcrypt before being stored in the database.
-- Session-based authentication is implemented using Express sessions.
-- Session data is stored in PostgreSQL.
-- HTTP-only cookies are used to prevent direct JavaScript access to session cookies.
-- Secure cookies are enabled in production.
-- Task operations are restricted to authenticated users.
-- Database queries associate task operations with the authenticated user's ID.
-- User-associated tasks are deleted when their corresponding account is deleted.
+## 🚀 Deployment
 
-## Demo Video
+The application is deployed using Vercel.
 
-<escape>[YouTube Demo – Coming Soon](YOUR_YOUTUBE_VIDEO_LINK)</escape>
+### Production Application
 
-The demo video will showcase the application, its features, user authentication and PostgreSQL database operations.
+https://taskmate-l64em61du-pennidhi.vercel.app/
 
-## Challenges Faced
-
-- Integrating PostgreSQL with the Node.js backend.
-- Implementing session-based authentication and persistent session storage.
-- Ensuring tasks remain associated with the correct authenticated user.
-- Implementing CRUD operations using PostgreSQL queries.
-- Configuring the application for deployment using Vercel.
-- Managing environment variables and database connectivity across local and production environments.
-
-## What I Learned
-
-- Integrating PostgreSQL into a web application using Node.js and Express.js.
-- Designing relational database tables and implementing foreign key relationships.
-- Building REST APIs for CRUD operations.
-- Implementing authentication and session management.
-- Using bcrypt for password hashing.
-- Managing user-specific database operations.
-- Connecting a cloud-hosted PostgreSQL database using Neon.
-- Deploying a full-stack application using Vercel.
-- Understanding the interaction between frontend, backend, database and deployment environments.
-
-## Future Improvements
-
-- Add task priority levels.
-- Add reminders and notifications.
-- Implement search functionality.
-- Add task categorization.
-- Improve dashboard analytics and productivity tracking.
-- Introduce additional customization options.
-
-## Project Links
-
-- **GitHub Repository:** [TaskMate](https://github.com/pennidhiramch-boop/Taskmate)
-- **Live Application:** [TaskMate](https://taskmate-l64em61du-pennidhi.vercel.app/)
-- **Demo Video:** <escape>[YouTube Link – Coming Soon](YOUR_YOUTUBE_VIDEO_LINK)</escape>
+The production application connects to the hosted PostgreSQL database through environment variables configured in the deployment environment.
 
 ---
 
-## Author
+## 🎥 Demo Video
 
-**Pennidhi Chalkapalli**
+### TaskMate Application and PostgreSQL Demo
 
-Built as part of the PostgreSQL Challenge to explore database integration, backend development, authentication and deployment through a hands-on project.
+This video demonstrates the TaskMate application, including user authentication, task management features and PostgreSQL database operations.
+
+Watch the Demo:
+
+[YouTube Video Link]
+
+---
+
+## 🐘 PostgreSQL Database Demo
+
+The PostgreSQL database is hosted using Neon.
+
+The demonstration will showcase the application's database tables and how user accounts, tasks and session data are stored and managed.
+
+The demo will cover:
+
+```text
+User Registration / Login
+          ↓
+       users
+          ↓
+    User Sessions
+          ↓
+ taskmate_sessions
+          ↓
+     Task Creation
+          ↓
+        tasks
+          ↓
+ Task Updates / Completion / Deletion
+```
+
+The database demonstration will show how the application interacts with PostgreSQL and how task data is associated with individual users.
+
+---
+
+## 🔐 Security
+
+Passwords are hashed using bcrypt before being stored in PostgreSQL.
+
+Environment variables are used to manage sensitive configuration values.
+
+Authenticated sessions are stored in PostgreSQL through `connect-pg-simple`.
+
+HTTP-only cookies are used to prevent direct JavaScript access to session cookies.
+
+Secure cookies are enabled in production.
+
+Task operations are restricted to authenticated users.
+
+Database queries associate task operations with the authenticated user's ID.
+
+User-associated tasks are deleted when their corresponding account is deleted through the database foreign key constraint.
+
+---
+
+## 📚 What I Learned
+
+Building this project helped me understand:
+
+- PostgreSQL database design and relational data management.
+- Creating database tables and implementing foreign key relationships.
+- Connecting PostgreSQL with Node.js using the `pg` library.
+- Building REST API endpoints using Express.js.
+- Implementing authentication and session management.
+- Using bcrypt for password hashing.
+- Managing user-specific database operations.
+- Implementing CRUD operations using PostgreSQL.
+- Using Neon as a hosted PostgreSQL database.
+- Deploying a database-connected application using Vercel.
+- Managing environment variables across development and deployment environments.
+
+---
+
+## 🔮 Future Improvements
+
+Possible future improvements include:
+
+- Task priority levels.
+- Task categorization.
+- Search functionality.
+- Reminders and notifications.
+- Improved dashboard analytics.
+- Additional task organization features.
+
+---
+
+## 🔗 Links
+
+### Live Demo
+
+https://taskmate-l64em61du-pennidhi.vercel.app/
+
+### GitHub Repository
+
+https://github.com/pennidhiramch-boop/Taskmate
+
+### YouTube Demo
+
+[YouTube Video Link]
+
+---
+
+## 👩‍💻 Author
+
+Pennidhi Chalkapalli
+
+B.Tech CSE Student
+
+GitHub:
+
+https://github.com/pennidhiramch-boop
+
+---
+
+
+## ⭐ Project
+
+If you find this project interesting, feel free to explore the repository and try the live application.
